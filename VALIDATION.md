@@ -21,3 +21,11 @@ Physical-device microphone/background testing and native share-sheet acceptance 
 The Pray My Rosary rename was verified with 33 unit tests, 101 browser passes and 3 explicit skips; the original app passed 30 unit tests and 48 browser tests, and the renamed same-origin integration passed all 4 cases. Both builds, syntax, formatting and package allowlist/hash audits passed. Legacy Share My Prayer imports remain unchanged.
 
 Local and deployed commit identities are recorded in the parent handoff. Approval covers publishing only Pray My Rosary; the original cleanup remains local. No actual private recording or backup was transferred.
+
+## November 17, 2026: Bella word-follow rollout
+
+Added audio-clock word underlining and follow-along scrolling for individual Bella prayers and the active step in decade/full-Rosary playback. All 79 manifest entries (35 distinct audio assets) have locally derived MLX Whisper word timestamps reconciled against exact canonical wording and SHA-256 verified audio. Existing recordings, private text, storage namespaces, migration and audio files are unchanged. Personal recordings do not receive Bella timestamps. Contemporary `for ever` is highlighted as one measured spoken compound; no synthetic split timestamps are invented. All timings are machine-derived, not human listening certification.
+
+Run `npm test`, `npm run build`, and browser tests. Dedicated word-follow checks cover session pause/stop and individual seek/scroll/close. Physical iPhone, ear/pronunciation and native-share acceptance remain unverified.
+
+Final local verification: 35 unit tests passed; full Chromium/mobile-WebKit suite 105 passed and 3 existing microphone-dependent tests skipped. Public packaging passed with all 35 audio checksums unchanged. New seek/scroll/pause/close checks passed in both engines. Contemporary compound timing is described above; no physical-device or subjective listening claim is made.

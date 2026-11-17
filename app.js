@@ -1,3 +1,4 @@
+import { followWords } from "./word-follow.js?v=1";
 import {
   versions,
   preferredVersion,
@@ -233,6 +234,7 @@ const player = new Player((state, index, total) => {
   $("resume").disabled = state !== "paused";
   updatePlayControl(state);
   const item = sessionItems[index];
+  renderSessionFollow(item, state);
   if (state === "completed") {
     $("play-status").textContent = "Prayer complete. Peace be with you.";
     $("progress").value = 1;
@@ -254,6 +256,34 @@ const player = new Player((state, index, total) => {
             ? "Saved on this device"
             : "";
 }, fail);
+const renderIndividualWords = followWords($("prayer-text"), player, () =>
+  active ? `${active.version}:${active.id}` : "",
+);
+const renderSessionWords = followWords($("session-prayer-text"), player, () => {
+  const item = sessionItems[player.index];
+  return item ? `${item.version}:${item.id}` : "";
+});
+let sessionFollowKey = "";
+function renderSessionFollow(item, state) {
+  const visible =
+    !!item && !active && !["stopped", "completed"].includes(state);
+  $("session-follow").hidden = !visible;
+  if (!visible) {
+    sessionFollowKey = "";
+    return;
+  }
+  const key = `${item.version}:${item.id}`;
+  if (sessionFollowKey !== `${key}:${player.index}`) {
+    sessionFollowKey = `${key}:${player.index}`;
+    $("session-prayer-title").textContent = title(item.id);
+    const text = prayerText(
+      library.find((p) => p.id === item.id),
+      item.version,
+    ).text;
+    renderSessionWords(text, key, item.source === "bella");
+    $("session-prayer-text").scrollTop = 0;
+  }
+}
 function stopPlayback() {
   playbackRequest++;
   player.stop();
@@ -294,7 +324,11 @@ function refreshPrayer() {
   $("reading-credit").hidden = !text.note.includes("©");
   $("recording-title").textContent = p.name;
   $("recording-prayer-text").textContent = text.text;
-  $("prayer-text").textContent = text.text;
+  renderIndividualWords(
+    text.text,
+    `${active.version}:${active.id}`,
+    activeAudio()?.source === "bella",
+  );
   $("reading-wording").textContent =
     versions[active.version] +
     (active.version === "classic"

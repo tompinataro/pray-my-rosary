@@ -21,7 +21,7 @@
       sizes="180x180"
       href="./apple-touch-icon.png?v=12"
     />
-    <link rel="stylesheet" href="./style.css?v=home-share-copy-1" />
+    <link rel="stylesheet" href="./style.css?v=word-follow-1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to prayers</a>
@@ -142,6 +142,10 @@
           max="1"
           aria-label="Prayer session progress"
         ></progress>
+        <section id="session-follow" hidden aria-label="Follow the prayer">
+          <h3 id="session-prayer-title"></h3>
+          <div id="session-prayer-text" class="prayer-text"></div>
+        </section>
         <div class="export-buttons">
           <button id="export">↓ Save</button
           ><button id="share-session">↗ Prepare session share</button>
@@ -179,6 +183,7 @@
               ><span id="play-label">Play saved</span>
             </button>
           </div>
+
           <div class="export-buttons">
             <button id="individual-share">↗ Share</button>
           </div>
@@ -360,6 +365,6 @@
         Restore these recordings</button
       ><button id="restore-cancel">Cancel</button>
     </dialog>
-    <script type="module" src="./app.js?v=rosary-menu-1"></script>
+    <script type="module" src="./app.js?v=follow-1-rosary-menu-1"></script>
   </body>
 </html>

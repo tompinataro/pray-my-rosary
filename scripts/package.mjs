@@ -9,6 +9,8 @@ const files = [
   "index.html",
   "style.css",
   "app.js",
+  "word-follow.js",
+  "prayer-timing.js",
   "personal-share.js",
   "core.js",
   "texts.js",
