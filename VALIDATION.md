@@ -28,4 +28,4 @@ Added audio-clock word underlining and follow-along scrolling for individual Bel
 
 Run `npm test`, `npm run build`, and browser tests. Dedicated word-follow checks cover session pause/stop and individual seek/scroll/close. Physical iPhone, ear/pronunciation and native-share acceptance remain unverified.
 
-Final local verification: 35 unit tests passed; full Chromium/mobile-WebKit suite 105 passed and 3 existing microphone-dependent tests skipped. Public packaging passed with all 35 audio checksums unchanged. New seek/scroll/pause/close checks passed in both engines. Contemporary compound timing is described above; no physical-device or subjective listening claim is made.
+Final local verification: 35 unit tests passed; full Chromium/mobile-WebKit suite 105 passed and 3 existing engine-dependent tests skipped (including microphone and legacy IndexedDB Blob limitations). Public packaging passed with all 35 audio checksums unchanged. New seek/scroll/pause/close checks passed in both engines. Contemporary compound timing is described above; no physical-device or subjective listening claim is made.
